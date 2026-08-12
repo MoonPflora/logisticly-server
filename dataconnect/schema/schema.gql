@@ -1,0 +1,38 @@
+type User @table {
+  uid: String!
+  phoneNumber: String!
+  email: String
+  displayName: String
+  photoUrl: String
+  createdAt: Timestamp
+  lastSignInAt: Timestamp
+}
+
+type Session @table {
+  sessionId: UUID!
+  uid: String!
+  issuedAt: Timestamp!
+  expiresAt: Timestamp!
+  deviceInfo: String
+  ipAddress: String
+  user: User
+}
+
+type VerificationCode @table {
+  phoneNumber: String!
+  code: String!
+  sentAt: Timestamp!
+  expiresAt: Timestamp!
+  status: String
+  user: User
+}
+
+type AccessToken @table {
+  tokenId: UUID!
+  uid: String!
+  issuedAt: Timestamp!
+  expiresAt: Timestamp!
+  scopes: [String!]!
+  customClaims: String
+  user: User
+}
